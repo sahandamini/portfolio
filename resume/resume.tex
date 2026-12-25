@@ -1,230 +1,150 @@
 %-------------------------
-% Resume in Latex
-% Author : Shubhi Rani
-% License : MIT
-%------------------------
+% Resume in LaTeX
+% Based on the MIT-licensed templates by Shubhi Rani and Jake Gutierrez
+%-------------------------
 
 \documentclass[letterpaper,10pt]{article}
 
 \usepackage[empty]{fullpage}
+\usepackage[T1]{fontenc}
 \usepackage{titlesec}
-\usepackage[usenames,dvipsnames]{color}
 \usepackage{enumitem}
+\usepackage{xcolor}
 \usepackage[pdftex]{hyperref}
-\usepackage{fancyhdr}
 
-\pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
+% Maps each glyph to Unicode, so that ATS parsers extract clean text.
+\input{glyphtounicode}
+\pdfgentounicode=1
 
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.375in}
-\addtolength{\evensidemargin}{-0.375in}
+\pagestyle{empty}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
 \addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.2in}
 
-\urlstyle{rm}
-
+\urlstyle{same}
 \raggedbottom
 \raggedright
-\setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
 
-% Sections formatting
-\titleformat{\section}{
-  \vspace{-3pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\titleformat{\section}{\scshape\large}{}{0em}{}[\vspace{0pt}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
 
+% A dark blue marks links on screen and stays readable in grayscale print.
+\definecolor{link}{HTML}{1F4E9A}
 \hypersetup{
   colorlinks=true,
-  urlcolor=RoyalBlue,
+  urlcolor=link,
   pdftitle={Sahand Amini - Resume},
   pdfauthor={Sahand Amini}
 }
 
-%-------------------------
-% Custom commands
-\newcommand{\resumeItem}[2]{
-  \item\small{
-    \textbf{#1}{: #2 \vspace{-2pt}}
-  }
-}
+% ===== Commands =====
 
-\newcommand{\compactItem}[1]{
-  \item{
-    {#1}
-  }
-}
+\newcommand{\twocol}[2]{%
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}#1 & #2\end{tabular*}\par}
 
-\newcommand{\resumeItemWithoutTitle}[1]{
-  \item\small{
-    {#1\vspace{-2pt}}
-  }
-}
+\newcommand{\entry}[4]{%
+  \vspace{3pt}%
+  \twocol{\textbf{#1}}{#2}%
+  \twocol{\textit{#3}}{\textit{\small #4}}}
 
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-1pt}\item
-    \begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-5pt}
-}
+% The dates sit beside the name, because a right-aligned date reads as a new job.
+\newcommand{\team}[2]{%
+  \vspace{3pt}%
+  {\small Project: #1 (#2)}\par}
 
+\newcommand{\project}[3]{%
+  \vspace{3pt}%
+  \twocol{\textbf{#1} \textit{\small| #2}}{\small #3}}
 
-\newcommand{\resumeProjectHeading}[2]{
-  \vspace{-1pt}\item
-    \begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & \textit{\small #2} \\
-    \end{tabular*}\vspace{-5pt}
-}
+\newenvironment{points}
+  {\begin{itemize}[leftmargin=0.18in, topsep=1pt, itemsep=0pt, parsep=0.5pt, label=\textbullet]}
+  {\end{itemize}}
 
-\newcommand{\resumeRole}[2]{
-  \vspace{2pt}
-  \begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
-    \textit{\small#1} & \textit{\small #2} \\
-  \end{tabular*}\vspace{-5pt}
-}
+\newcommand{\sep}{\enspace$\cdot$\enspace}
 
-\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
-
-\renewcommand{\labelitemii}{\textbullet}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0pt, label={}]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
-
-%-------------------------------------------
-%%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+% ===== Resume =====
 
 \begin{document}
 
-%----------HEADING-----------------
-\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
-  \textbf{\LARGE Sahand Amini} & \href{https://sahandamini.com/}{sahandamini.com}\\
-  Philadelphia, PA & \href{mailto:sahandaamini@gmail.com}{sahandaamini@gmail.com}\\
-  (504) 401-1502 & \href{https://www.linkedin.com/in/sahandamini/}{linkedin.com/in/sahandamini}\\
-  Work Auth: US Citizen\\
-\end{tabular*}
-\vspace{-5pt}
+\begin{center}
+  {\Huge\scshape Sahand Amini} \\[4pt]
+  \small Philadelphia, PA \sep (504) 401-1502 \sep
+  \href{mailto:sahandaamini@gmail.com}{sahandaamini@gmail.com} \sep US Citizen \\[1pt]
+  \href{https://sahandamini.com/}{sahandamini.com} \sep
+  \href{https://www.linkedin.com/in/sahandamini/}{linkedin.com/in/sahandamini} \sep
+  \href{https://github.com/sahandamini}{github.com/sahandamini}
+\end{center}
+\vspace{-12pt}
 
-
-
-%--------SUMMARY------------
 \section{Summary}
-Full-stack developer with 5 years of professional experience working on backend systems. Experienced with React, Next.js, and Astro on the frontend and Java/Spring/SQL on the backend. DevOps experience with Docker/Terraform/AWS.
+Software engineer with 5 years of experience in backend and distributed systems. Built services that replaced a legacy platform at JPMorgan Chase and owned the backend of an enrollment portal for 20,000+ patients at Ochsner Health.
 
-
-
-%--------PROGRAMMING SKILLS------------
-\section{Skills}
-	\resumeSubHeadingListStart
-	\resumeSubItem{Languages}{Java, C\#, JavaScript, TypeScript, SQL, HTML, CSS, Bash}
-    \resumeSubItem{Frameworks}{Spring Boot, JUnit, React, Next.js, TanStack Start, Astro, Node.js, Tailwind CSS, Playwright, Vitest, ASP.NET}
-    \resumeSubItem{DevOps}{AWS, Docker, Terraform, Jenkins, GitHub Actions, Cloudflare Workers}
-    \resumeSubItem{Tools \& Technologies}{Git, Kafka, REST APIs}
-    \resumeSubHeadingListEnd
-
-
-
-%-----------EXPERIENCE-----------------
 \section{Experience}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-    {{JPMorgan Chase}}{Wilmington, DE}
-    {Software Engineer}{Nov 2024 -- Present}
-    \resumeItemListStart
-        \resumeItemWithoutTitle{Contributed to greenfield development of an event-driven microservice system for the collections platform, replacing a 10-year legacy application using Java, Spring Boot, PostgreSQL, AWS, Kafka, Terraform, Docker, and JUnit}
-        \begin{description}[noitemsep, wide=2pt, font=$\cdot$, leftmargin=\dimexpr\labelwidth + 2\labelsep\relax]
-            \item{Enhanced infrastructure by implementing full test suites for 1M+ test cases, blue-green pipelines, fixing multi-region functionality, and general improvements/modernizations }
-            \item{Led time-critical recovery of 50,000+ Kafka events in 4 hours following a production outage and message retention expiration; developed Python replay automation and reconciled events using Splunk and audit records, mitigating escalating data consistency risks from incoming transactions}
-        \end{description}
-    \resumeItemListEnd
-    \vspace{3pt}
-    
-    \resumeSubheading
-    {{Ochsner Health}}{New Orleans, LA}
-    {Software Engineer}{Nov 2021 -- Nov 2024}
-    \resumeItemListStart
-        \resumeItemWithoutTitle{Built and owned the C\# backend for Ochsner Digital Medicine's enrollment portal}
-        \begin{description}[noitemsep, wide=2pt, font=$\cdot$, leftmargin=\dimexpr\labelwidth + 2\labelsep\relax]
-            \item{Onboarded 20,000+ Ochsner patients and multiple partner companies}
-            \item{Sole backend engineer for the portal, responsible for system design, implementation, testing, and deployment}
-            \item{Built test suites for the app and portal with 100\% coverage, reducing QA time from days to minutes}
-        \end{description}
 
-        \resumeItemWithoutTitle{Spearheaded backend development for Inhaler Tracking, achieving first-ever FDA-approved device in company history}
-        
-        \resumeItemWithoutTitle{Unified two C\# projects, Aging At Home \& Connected Home, into new app Connected Living}
-        \begin{description}[noitemsep, wide=2pt, font=$\cdot$, leftmargin=\dimexpr\labelwidth + 2\labelsep\relax]
-            \item{Restructured a 5,000+ LOC controller file into 90+ modular controllers, migrated from ASP.NET MVC to Web API}
-        \end{description}
-    \resumeItemListEnd
-    \vspace{3pt}
+\entry{JPMorgan Chase}{Wilmington, DE}{Software Engineer II, Collections}{Nov 2024 -- Present}
 
-    \resumeSubheading
-    {{American Express}}{Phoenix, AZ}
-    {Software Engineer Intern}{Summer 2019 \& 2020}
-    \resumeItemListStart
-        \resumeItemWithoutTitle{2020: Developed a Node.js service that abstracted multiple REST APIs into a unified GraphQL endpoint}
-        \resumeItemWithoutTitle{2019: Updated Kubernetes microservices to populate necessary static \& dynamic HashiCorp Vault secrets}  
-    \resumeItemListEnd
-    \vspace{3pt}
+\team{Platform Modernization}{Nov 2024 -- Present}
+\begin{points}
+  \item Built event-driven Spring Boot microservices that replaced a legacy IBM DSI system supporting hundreds of thousands of collections accounts
+  \item Led the recovery of 50,000+ Kafka events in 4 hours after a production outage outlasted topic retention; wrote Python replay automation and reconciled events against Splunk and audit records
+  \item Designed, built, and tested active-active multi-region support on Aurora Global Database, with Kafka topic replication and regional health checks
+  \item Migrated legacy case data into the new platform and added blue-green deployments with Terraform, Docker, and AWS
+\end{points}
 
-    \resumeSubheading
-    {{Arizona State University}}{Tempe, AZ}
-    {Teaching Assistant}{Aug 2018 -- Dec 2018}
-    \resumeItemListStart
-        \resumeItemWithoutTitle{Supported 250+ students in the intro Java course through tutoring, labs, and review sessions}
-    \resumeItemListEnd
-    \resumeRole{Scientific Software Engineer, HPC}{May 2018 -- Aug 2018}
-    \resumeItemListStart
-        \resumeItemWithoutTitle{Improved molecular dynamics simulation benchmarks by 31\%+ with MPI \& OpenMP; presented at PEARC (NIH-funded)}
-    \resumeItemListEnd
-    \vspace{3pt}
-    
-  \resumeSubHeadingListEnd
+\team{AI Security Automation}{Nov 2026 -- Present}
+\begin{points}
+  \item Contributed to a Python app that uses LLM agents to fix vulnerabilities; resolved infrastructure findings in Terraform
+\end{points}
 
+\entry{Ochsner Health}{New Orleans, LA}{Software Engineer}{Nov 2021 -- Nov 2024}
+\begin{points}
+  \item Sole backend engineer for the Digital Medicine enrollment portal (C\#), which onboarded 20,000+ patients
+  \item Built automated test suites for the app and portal that cut QA cycles from days to minutes
+  \item Built the backend for Inhaler Tracking, part of the company's first FDA-cleared medical device
+  \item Merged two apps into one, broke up a 5,000-line controller, and moved from ASP.NET MVC to Web API
+\end{points}
 
+\entry{American Express}{Phoenix, AZ}{Software Engineer Intern}{Summers 2019 \& 2020}
+\begin{points}
+  \item Built a Node.js GraphQL gateway that put multiple REST APIs behind one endpoint (2020)
+  \item Integrated static and dynamic HashiCorp Vault secrets into Kubernetes microservices (2019)
+\end{points}
 
-%-----------PROJECTS-----------------
+\entry{Arizona State University}{Tempe, AZ}{Scientific Software Engineer, HPC}{May 2018 -- Aug 2018}
+\begin{points}
+  \item Sped up molecular dynamics simulation benchmarks by 31\% with MPI and OpenMP; presented at PEARC (NIH-funded)
+\end{points}
+
 \section{Projects}
-  \resumeSubHeadingListStart
-    \resumeProjectHeading{Skin Groove}{\href{https://skingroove.studio/}{skingroove.studio}}
-    \resumeItemListStart
-        \resumeItemWithoutTitle{Built a website for a virtual esthetics practice with Astro, Tailwind CSS, Cloudflare Workers, and Cal.com booking}
-    \resumeItemListEnd
-    \vspace{3pt}
-    \resumeProjectHeading{Portfolio}{\href{https://sahandamini.com/}{sahandamini.com}}
-    \resumeItemListStart
-        \resumeItemWithoutTitle{Developed personal website using Astro, TypeScript, Tailwind CSS, Cloudflare Workers, PostHog, Playwright, and Vitest}
-    \resumeItemListEnd
-    \vspace{3pt}
-  \resumeSubHeadingListEnd
-%-------------------------------------------
 
+\project{Skin Groove}{Astro, TypeScript, Cloudflare Workers, Cal.com, Resend}
+  {\href{https://skingroove.studio/}{skingroove.studio}}
+\begin{points}
+  \item Live booking site for a virtual esthetics practice; a Worker verifies Cal.com webhooks and emails intake forms
+  \item Intake forms live in code and sync to Tally through its API; Playwright smoke and visual tests run on each pull request
+\end{points}
 
+\project{Dev Environment \& Agent Workflow}{T3 Code, Claude Code, Codex, Caddy, Tailscale}
+  {\href{https://github.com/sahandamini/dotfiles}{github.com/sahandamini/dotfiles}}
+\begin{points}
+  \item Runs coding agents in parallel through T3 Code on a remote VM, each in its own git worktree
+  \item Automated HTTPS dev URLs with a Python tool: each new worktree gets its own URL over Tailscale, with locking for parallel runs, name-collision handling, and cleanup on removal
+\end{points}
 
-%-----------EDUCATION-----------------
+\section{Skills}
+\textbf{Languages}: Java, Python, TypeScript, C\#, SQL, Bash \\
+\textbf{Backend}: Spring Boot, Kafka, PostgreSQL (Aurora), ASP.NET, Node.js, GraphQL, REST \\
+\textbf{Cloud \& DevOps}: AWS, Terraform, Docker, Kubernetes, Jenkins, GitHub Actions, Cloudflare Workers, Splunk \\
+\textbf{Testing \& Frontend}: JUnit, Playwright, Vitest, React, Astro, Tailwind CSS \\
+\textbf{AI}: LLM agents, Claude Code, Codex, MCP
+
 \section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {{Arizona State University}}{Tempe, AZ}
-      {B.S. in \textbf{Computer Science};  GPA: 3.43/4.0}{Aug 2017 -- May 2021}
-        \resumeItemListStart
-        \resumeItem{Capstone}{Publication Repository for NASA JPL's Psyche Mission}
-        \begin{description}[noitemsep, wide=2pt, font=$\cdot$, leftmargin=\dimexpr\labelwidth + 2\labelsep\relax]
-            \item{Built a searchable archive of Psyche Mission papers in a six-member team using MongoDB, Express, React, and AWS S3}
-        \end{description}
-        \resumeItem{{National Merit Finalist}}{Received full-ride scholarship to Arizona State University}
-        \resumeItemWithoutTitle{Studied abroad in Barcelona, Spain during Fall 2019 semester}
-        \resumeItemListEnd
-     
-  \resumeSubHeadingListEnd
 
-
+\entry{Arizona State University}{Tempe, AZ}{B.S. in Computer Science \textup{\sep} National Merit Finalist, full-ride scholarship}{Aug 2017 -- May 2021}
 
 \end{document}
